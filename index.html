@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LinkBio — GG đọc</title>
+  <style>
+    body {font-family: system-ui, -apple-system, "Segoe UI", Roboto; padding: 20px; max-width:700px; margin:auto;}
+    .card {border-radius:12px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); padding:18px;}
+    button {padding:12px 18px; font-size:16px; border-radius:10px; cursor:pointer;}
+    iframe {width:100%; height:500px; border:1px solid #eee; border-radius:8px; margin-top:12px;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Chào — trang đọc tự động</h1>
+    <p id="msg">Scan QR này sẽ mở LinkBio của bạn. Nhấn nút dưới để để trình duyệt **đọc** nội dung hướng dẫn hoặc thông báo.</p>
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button id="play">🔊 Nhấn để đọc</button>
+      <button id="stop">⏹ Dừng</button>
+    </div>
+
+    <p style="margin-top:10px; font-size:14px; color:#555;">
+      Nếu trình duyệt chặn âm thanh tự bật, hãy nhấn "Nhấn để đọc". Để mở LinkBio, chạm nút bên dưới.
+    </p>
+
+    <div style="margin-top:12px;">
+      <a id="openLink" href="https://linkbio.co/baoboi99" target="_blank" rel="noopener">Mở LinkBio của tôi</a>
+    </div>
+
+    <iframe id="iframe" src="https://linkbio.co/baoboi99" title="LinkBio view"></iframe>
+  </div>
+
+<script>
+const textEl = document.getElementById('msg');
+const playBtn = document.getElementById('play');
+const stopBtn = document.getElementById('stop');
+
+let utter = null;
+function speak(text){
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn không hỗ trợ tính năng đọc (SpeechSynthesis).');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'vi-VN';
+  utter.rate = 1;
+  utter.pitch = 1;
+  window.speechSynthesis.speak(utter);
+}
+
+playBtn.addEventListener('click', ()=> {
+  speak(textEl.innerText + ' . Mở linkbio để xem chi tiết. Cảm ơn bạn đã quét mã QR.');
+});
+
+stopBtn.addEventListener('click', ()=> {
+  window.speechSynthesis.cancel();
+});
+</script>
+</body>
+</html>
